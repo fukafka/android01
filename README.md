@@ -1,10 +1,9 @@
-# 实验2 · Android 界面布局
+# Android 课程实验 · 界面布局与组件（实验 1–3）
 
-Android 课程实验：分别用 **XML 布局**（LinearLayout / TableLayout / ConstraintLayout）
-和 **Jetpack Compose** 实现 5 个界面。
+同一个 Android 工程里完成三次实验的全部界面，用 Run 配置切换启动任意一个界面。
 
 - 包名：`com.norajet.firstgame`
-- 全部界面在同一个 App 内，通过 Run 配置切换启动哪个 Activity
+- 10 个 Activity，全部在 `AndroidManifest.xml` 中注册
 
 ## 一、开发环境
 
@@ -18,7 +17,15 @@ Android 课程实验：分别用 **XML 布局**（LinearLayout / TableLayout / C
 | minSdk | 24（Android 7.0） |
 | 运行设备 | MuMu 模拟器 / 任意 Android 7.0+ 真机 |
 
-## 二、五个界面一览
+## 二、全部界面一览
+
+### 实验1 · 新建项目
+
+| 题目 | Activity | 说明 |
+| --- | --- | --- |
+| 第一个 Android 应用 | `MainActivity` | 新建项目时的 Hello 模板 |
+
+### 实验2 · Android 界面布局
 
 | # | 界面 | 布局方式 | Activity | 布局文件 |
 | --- | --- | --- | --- | --- |
@@ -28,105 +35,160 @@ Android 课程实验：分别用 **XML 布局**（LinearLayout / TableLayout / C
 | 4 | 星际出行界面 | ConstraintLayout（叠放 + 横向链） | `ConstraintActivity2` | `constraint2.xml` |
 | 5 | 课程任务清单（可增删、可勾选） | Jetpack Compose | `ComposeActivity` | 无，纯 Kotlin 代码 |
 
+### 实验3 · Android 界面组件
 
-## 三、目录结构
+| # | 题目 | 关键 API | Activity | 布局 / 菜单文件 |
+| --- | --- | --- | --- | --- |
+| 1 | ListView 动物列表（点击 Toast + 发通知） | `SimpleAdapter` + `NotificationCompat` | `AnimalListActivity` | `activity_animal_list.xml`、`item_animal.xml` |
+| 2 | 自定义布局 AlertDialog（用户名/密码） | `AlertDialog.Builder.setView()` | `DialogActivity` | `activity_dialog.xml`、`dialog_custom.xml` |
+| 3 | XML 定义菜单（字号/颜色/普通项） | `res/menu` + `onCreateOptionsMenu` | `MenuTestActivity` | `activity_menu_test.xml`、`menu/option_menu.xml` |
+| 4 | ActionMode 上下文菜单（多选删除） | `startActionMode` + `ActionMode.Callback` | `ActionModeActivity` | `activity_action_mode.xml`、`item_action_mode.xml`、`menu/context_menu.xml` |
+| 5 | RecyclerView 动物列表（点击新增一条） | `RecyclerView` + `Adapter` + `ViewHolder` | `RecyclerActivity` | `activity_recycler.xml`、`item_animal_rv.xml` |
+
+## 三、怎么运行
+
+**方式一：不改代码，用 Run 配置切界面（推荐）**
+
+1. 工具栏运行按钮左边 → `Edit Configurations...`
+2. 选左边 `app` → **Launch** 选 `Specified Activity`
+3. 点右边 `...`，选上表中的任意一个 Activity
+4. `Apply` → 点绿色三角运行
+
+**方式二：点编辑器里的绿色三角**
+
+打开任意一个 `XxxActivity.kt`，在 `class XxxActivity ...` 那一行行号左边有个绿色小三角，
+点它 → `Run 'XxxActivity'`。
+
+> 新增 Activity 必须在 `AndroidManifest.xml` 里登记，否则报
+> `The activity 'Xxx' is not declared in AndroidManifest.xml`。
+> 用 Specified Activity 启动时还要写 `android:exported="true"`。
+>
+> 实验3 的第 3、4 题需要 ActionBar，所以这两个 Activity 单独指定了带 ActionBar 的主题；
+> 其余界面沿用 `Theme.FirstGame`（NoActionBar）。
+
+## 四、目录结构
 
 ```
 app/src/main/
 ├── java/com/norajet/firstgame/
-│   ├── MainActivity.kt                 # 启动页（模板）
-│   ├── LinearLayoutActivity.kt         # 界面 1
-│   ├── TableLayoutActivity.kt          # 界面 2
-│   ├── ConstraintActivity1.kt          # 界面 3
-│   ├── ConstraintActivity2.kt          # 界面 4
-│   ├── ComposeActivity.kt              # 界面 5（含 Task / TaskListScreen）
-│   └── ui/theme/                       # Compose 主题（Color/Theme/Type）
+│   ├── MainActivity.kt                 # 实验1
+│   ├── LinearLayoutActivity.kt         # 实验2-1
+│   ├── TableLayoutActivity.kt          # 实验2-2
+│   ├── ConstraintActivity1.kt          # 实验2-3
+│   ├── ConstraintActivity2.kt          # 实验2-4
+│   ├── ComposeActivity.kt              # 实验2-5
+│   ├── AnimalListActivity.kt           # 实验3-1
+│   ├── DialogActivity.kt               # 实验3-2
+│   ├── MenuTestActivity.kt             # 实验3-3
+│   ├── ActionModeActivity.kt           # 实验3-4
+│   ├── RecyclerActivity.kt             # 实验3-5
+│   └── ui/theme/                       # Compose 主题
 └── res/
-    ├── layout/
-    │   ├── activity_linear.xml
-    │   ├── activity_table.xml
-    │   ├── constraint1.xml
-    │   └── constraint2.xml
-    ├── drawable/
-    │   ├── cell_border.xml             # 白边框（shape + stroke）
-    │   ├── rowtopline.xml
-    │   └── 6 个界面图标（见下）
-    └── values/
-        └── themes.xml                   # 公共样式 LayoutCell / TableText / key
+    ├── layout/                         # 各界面布局 + 列表项布局
+    ├── menu/                           # option_menu.xml、context_menu.xml
+    ├── drawable/                       # 边框、ActionMode 背景、6 张动物图 + 6 张实验2 图标
+    └── values/themes.xml               # LayoutCell / TableText / key / Theme.ActionMode
 ```
 
-界面 4 用到的 6 个图标素材来自课程群文件：
-`space_station_icon`、`rover_icon`、`rocket_icon`、`galaxy`、`single_arrow`、`double_arrows`。
+实验2-4 用到的 6 个图标来自课程群文件：`space_station_icon`、`rover_icon`、`rocket_icon`、
+`galaxy`、`single_arrow`、`double_arrows`；实验3 用到的 6 张动物图来自实验三图片文件夹。
 
-## 四、各界面实现要点
+## 五、实验2 实现要点
 
 ### 1. LinearLayout 4×4 网格
 
 - 最外层 `LinearLayout` 竖向 + 黑底 `#FF000000` + `padding=24dp`
 - 里面 4 个横向 `LinearLayout`，各写 `layout_height=0dp` + `layout_weight=1` → 4 行等高
-- 每行 4 个 `TextView`：宽度 `0dp` + `layout_weight` 按份数分宽度
-  （第 2 列给 `1.5`，让这一列更宽，对应实验要求里的不等宽效果）
+- 每行 4 个 `TextView`：宽度 `0dp` + `layout_weight` 按份数分宽度（第 2 列给 `1.5`）
 - 黑底白字白框由样式 `LayoutCell` 统一配置，边框用 `@drawable/cell_border`
   （XML 没有 border 属性，只能用 `<shape>` + `<stroke>` 画）
 
 ### 2. TableLayout 菜单列表
 
 - 根元素 `TableLayout` + `android:stretchColumns="1"` → 第 2 列自动拉伸
-- 每个 `<TableRow>` 是一行；直接放在 `TableLayout` 下的控件独占一行（标题就这么放）
-- 列是按 `<TableRow>` 里的顺序推断出来的，不用声明列数
+- 每个 `<TableRow>` 是一行；直接放在 `TableLayout` 下的控件独占一行
+- 列按 `<TableRow>` 里的顺序推断，不用声明列数
 
 ### 3. ConstraintLayout 计算器键盘
 
-- 4 行 × 4 列按钮，每行 = 一条横向链
-- **沿行方向用"首尾相接"**：`Start_toEndOf` / `End_toStartOf`
-- **垂直于行方向用"同边对齐"**：`Top_toTopOf` / `Bottom_toBottomOf`
-- 每行第 1 个按钮负责纵向上下相接（`Bottom_toTopOf` 下一行、`Top_toBottomOf` 上一行），
-  最后一行改成 `Bottom_toBottomOf="parent"`
-- 行、列都用 `layout_constraintVertical_weight` / `Horizontal_weight` = 1 等分
-- 每个子 View 必须至少有 1 个水平约束 + 1 个垂直约束，否则不生效
+- 4 行 × 4 列，每行 = 一条横向链
+- 沿行方向用"首尾相接"：`Start_toEndOf` / `End_toStartOf`
+- 垂直于行方向用"同边对齐"：`Top_toTopOf` / `Bottom_toBottomOf`
+- 每行第 1 个按钮负责纵向相接，最后一行改成 `Bottom_toBottomOf="parent"`
+- 行列都用 `layout_constraintHorizontal_weight` / `Vertical_weight` = 1 等分
+- 每个子 View 至少要有 1 个水平 + 1 个垂直约束，否则不生效
 
 ### 4. ConstraintLayout 星际出行界面
 
-- 顶部 3 个页签（Space Stations / Flights / Rovers）用**横向链 + weight=1** 三等分
-- 每个页签的图标约束到各自文字的 `Start` 和 `End`
-  （左右都对齐同一个目标 = 在格子里水平居中），文字动、图标自动跟着动
-- 中间的绿色条：先放一个空 `View` 当底色，再把 DCA / 箭头 / MARS 叠在它上面
-- "One Way" 用 `paddingEnd` 给右侧的双箭头图标腾位置
-- 星系用 `layout_constraintVertical_bias` 微调垂直位置（0=贴顶，1=贴底）
+- 顶部 3 个页签用横向链 + `weight=1` 三等分
+- 每个页签的图标约束到各自文字的 `Start` 和 `End`（左右对齐同一目标 = 居中），文字动图标跟着动
+- 中间绿色条：先放一个空 `View` 当底色，再把 DCA / 箭头 / MARS 叠在上面
+- "One Way" 用 `paddingEnd` 给右侧双箭头图标腾位置
+- 星系用 `layout_constraintVertical_bias` 微调垂直位置
 
 ### 5. Jetpack Compose 任务清单
 
-和 XML 的根本区别：**没有布局文件，界面是 Kotlin 函数"画"出来的**。
+没有布局文件，界面是 Kotlin 函数"画"出来的。
 
-- 状态：`mutableStateListOf` 存任务列表，`mutableStateOf` 存输入框内容
-- `tasks[index] = task.copy(done = checked)`：必须**换新对象**，Compose 靠引用变化判断要不要重画
-- 完成线：`TextDecoration.LineThrough`；计数：`tasks.count { it.done }` 自动算
-- 每行右侧 `Text("删除")` + `Modifier.clickable { tasks.removeAt(index) }` 删除该条
-- 输入框 + "添加"按钮新增任务，加完清空输入框
-- `Modifier.weight(1f)` 在 `Row` 里相当于"抢剩余宽度"（和 LinearLayout 的 weight 一个道理）
+- 状态：`mutableStateListOf` 存任务，`mutableStateOf` 存输入框内容
+- `tasks[index] = task.copy(done = checked)`：必须换新对象，Compose 靠引用变化判断重画
+- 完成线：`TextDecoration.LineThrough`；计数：`tasks.count { it.done }`
+- 每行右侧 `Text("删除")` + `Modifier.clickable { tasks.removeAt(index) }`
 
-## 五、踩坑记录
+## 六、实验3 实现要点
 
-1. **`The activity 'Xxx' is not declared in AndroidManifest.xml`**
-   - 原因：新 Activity 没注册
-   - 处理：在 Manifest 里加 `<activity>`
+### 1. ListView + SimpleAdapter + 通知
 
-2. **`The activity must be exported or contain an intent-filter`**
-   - 原因：Run 配置用 Specified Activity，但 `exported=false`
-   - 处理：改成 `android:exported="true"`
+- 数据：`List<Map>`（key 为 `name` / `img`）
+- `SimpleAdapter(context, data, item_animal, arrayOf("name","img"), intArrayOf(tvName, ivAnimal))`
+  —— `from` 与 `to` 按下标一一配对
+- `listView.adapter = adapter` 之后，ListView 按数据条数反复调用 `getView()` 生成行
+- 点击：`setOnItemClickListener` → Toast + `NotificationCompat`
+- 通知两件必须做的事：Android 8+ 建 `NotificationChannel`；Android 13+ 申请 `POST_NOTIFICATIONS`
 
-3. **`Unable to load class 'ijInit1...'`**
-   - 原因：Gradle 脚本缓存损坏
-   - 处理：`gradlew --stop` 后删 `~/.gradle/caches/jars-9`
+### 2. 自定义 AlertDialog
 
-4. **`checkDebugAarMetadata` 失败**
-   - 原因：依赖版本比 AGP 要求的还新
-   - 处理：降级：`coreKtx 1.10.1`、`lifecycle 2.6.1`、`espresso 3.5.1`
+- 单独写 `dialog_custom.xml`，用 `AlertDialog.Builder(this).setView(view).create()`
+- 按钮在自己的布局里，**不能用** `setPositiveButton`：先 `create()` 拿到 dialog，
+  再给布局里的按钮设点击 + `dialog.dismiss()`
+- 密码框用 `android:inputType="textPassword"`
 
-5. **Gradle 下载卡住 / 极慢**
-   - 原因：走代理 + 官方源
-   - 处理：wrapper 换腾讯云镜像，`settings.gradle.kts` 加阿里云镜像
+### 3. XML 定义菜单
 
-6. **资源合并报错**
-   - 原因：`res/` 目录里放了非资源文件（如 `.bak`）
-   - 处理：备份文件不要放 `res/` 下
+- `res/menu/option_menu.xml`：`<item>` 里再套 `<menu>` 就是子菜单；
+  `<group android:checkableBehavior="single">` 是单选组（自动打勾、互斥）
+- `onCreateOptionsMenu` 里 `menuInflater.inflate(...)` 并 **`return true`**
+- `onOptionsItemSelected` 里按 `item.itemId` 分支处理
+- 字号用 `setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f)`；直接 `textSize = 10f` 单位是 px
+
+### 4. ActionMode 上下文菜单
+
+- 长按：`setOnItemLongClickListener` 里 `startActionMode(callback)`，并 **`return true`**
+- `ActionMode.Callback` 四个方法：`onCreateActionMode`（inflate 菜单）、
+  `onPrepareActionMode`（刷标题）、`onActionItemClicked`（执行 + `mode.finish()`）、
+  `onDestroyActionMode`（`actionMode = null` + 清空选中）
+- 行布局自定义（App 图标 + 文字），自定义 Adapter 维护 `selected` 集合
+- 选中：整行蓝底 + 白字；**未选中要把背景和文字颜色重置**，否则复用行会串色
+- 主题里 `android:actionModeBackground` 必须是 drawable 引用（`action_mode_bg.xml`），不能写颜色值
+
+### 5. RecyclerView
+
+- 依赖：`androidx.recyclerview:recyclerview`（`libs.versions.toml` + `build.gradle.kts`）
+- 必须设 `layoutManager`，否则不显示
+- 必须自己写 `Adapter` + `ViewHolder`（ViewHolder 缓存 findViewById 结果）
+- 点击监听在 `onBindViewHolder` 里**捕获数据对象**而不是 position，插入新行后才不会点错
+- 新增一条用 `notifyItemInserted(size - 1)`（局部刷新 + 动画），不能乱传下标
+
+## 七、踩坑记录
+
+1. **`The activity 'Xxx' is not declared in AndroidManifest.xml`** —— 新 Activity 没注册
+2. **`The activity must be exported or contain an intent-filter`** —— Specified Activity 启动需 `exported="true"`
+3. **`Unable to load class 'ijInit1...'`** —— Gradle 脚本缓存损坏，`gradlew --stop` 后删 `~/.gradle/caches/jars-9`
+4. **`checkDebugAarMetadata` 失败** —— 依赖版本比 AGP 要求的还新，降级 coreKtx / lifecycle / espresso
+5. **Gradle 下载极慢** —— wrapper 换腾讯云镜像，`settings.gradle.kts` 加阿里云镜像
+6. **资源合并报错** —— `res/` 下不要放非资源文件（如 `.bak`）
+7. **按钮文字自动全大写** —— Material 主题默认 `textAllCaps=true`，加 `android:textAllCaps="false"`
+8. **`Unresolved reference: Toast`** —— 少 import，`Alt+Enter` 补
+9. **`Unresolved reference: adapter`** —— 变量在初始化表达式里引用自己，改成类成员 `lateinit var`
+10. **`expected reference but got (raw string) #FF1B3A6B`** —— `actionModeBackground` 要 drawable 引用
+11. **RecyclerView "拖不动"** —— 内容没超过一屏；6 行 × 88dp = 528dp，加点数据就能滚

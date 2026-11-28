@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menuFontSize"
+        android:showAsAction="never"
+        android:title="字体大小">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/fontSmall"
+                    android:title="小" />
+                <item
+                    android:id="@+id/fontMedium"
+                    android:title="中" />
+                <item
+                    android:id="@+id/fontLarge"
+                    android:title="大" />
+            </group>
+        </menu>
+    </item>
+
+
+    <item
+        android:id="@+id/menuFontColor"
+        android:showAsAction="never"
+        android:title="字体颜色">
+        <menu>
+            <group android:checkableBehavior="single">
+                <item
+                    android:id="@+id/colorRed"
+                    android:title="红色" />
+                <item
+                    android:id="@+id/colorBlack"
+                    android:title="黑色" />
+            </group>
+        </menu>
+    </item>
+
+    <item
+        android:id="@+id/menuToast"
+        android:showAsAction="never"
+        android:title="普通菜单项" />
+</menu>

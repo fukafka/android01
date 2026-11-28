@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -42,6 +43,28 @@
             android:name=".ComposeActivity"
             android:exported="true"
             android:label="Compose"/>
+        <activity
+            android:name=".AnimalListActivity"
+            android:exported="true"
+            android:label="AnimalList"/>
+        <activity
+            android:name=".DialogActivity"
+            android:exported="true"
+            android:label="Dialog"/>
+        <activity
+            android:name=".ActionModeActivity"
+            android:exported="true"
+            android:label="ActionMode"
+            android:theme="@style/Theme.ActionMode"/>
+        <activity
+            android:name=".MenuTestActivity"
+            android:exported="true"
+            android:label="MenuTest"
+            android:theme="@android:style/Theme.Material.Light"/>
+        <activity
+            android:name=".RecyclerActivity"
+            android:exported="true"
+            android:label="RecyclerView"/>
     </application>
 
 </manifest>

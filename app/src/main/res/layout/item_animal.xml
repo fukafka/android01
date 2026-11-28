@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <TextView
+        android:id="@+id/tvName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="#FF000000"
+        android:textSize="18sp" />
+    <!--0dp+weight=1撑满剩余空间-->
+    <ImageView
+        android:id="@+id/ivAnimal"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="animal"
+        android:scaleType="centerCrop" />
+</LinearLayout>

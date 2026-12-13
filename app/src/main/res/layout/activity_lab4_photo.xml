@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
+    <Toolbar
+        android:id="@+id/lab4_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        app:title="@string/photo_title" />
+        android:layout_height="?android:attr/actionBarSize"
+        android:background="#3F51B5"
+        android:title="@string/lab4_photo_title"
+        android:titleTextColor="#FFFFFF" />
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -18,27 +19,27 @@
         android:layout_weight="1">
 
         <ImageView
-            android:id="@+id/image_preview"
+            android:id="@+id/lab4_image_preview"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="@string/photo_title"
+            android:contentDescription="@string/lab4_photo_title"
             android:scaleType="fitCenter"
             android:visibility="gone" />
 
         <LinearLayout
-            android:id="@+id/empty_view"
+            android:id="@+id/lab4_empty_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center"
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/empty_text"
+                android:id="@+id/lab4_empty_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/no_image"
-                android:textAppearance="?attr/textAppearanceTitleMedium"
-                android:textColor="?attr/colorOnSurfaceVariant" />
+                android:text="@string/lab4_no_image"
+                android:textColor="#757575"
+                android:textSize="18sp" />
         </LinearLayout>
 
     </FrameLayout>
@@ -48,15 +49,15 @@
         android:layout_height="wrap_content"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:text="@string/photo_hint"
-        android:textAppearance="?attr/textAppearanceBodySmall"
-        android:textColor="?attr/colorOnSurfaceVariant" />
+        android:text="@string/lab4_photo_hint"
+        android:textColor="#757575"
+        android:textSize="13sp" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_pick"
+    <Button
+        android:id="@+id/lab4_btn_pick"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:text="@string/pick_image" />
+        android:text="@string/lab4_pick_image" />
 
 </LinearLayout>

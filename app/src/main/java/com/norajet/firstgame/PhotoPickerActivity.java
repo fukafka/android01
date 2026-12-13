@@ -1,26 +1,24 @@
-package com.photopicker;
+package com.norajet.firstgame;
 
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 
+import androidx.activity.ComponentActivity;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
 
-import com.google.android.material.button.MaterialButton;
+// 实验4-1：系统照片选择器，选择后在本页预览
+public class PhotoPickerActivity extends ComponentActivity {
 
-// 实验一：系统照片选择器，选择后在本页预览
-public class PhotoPickerActivity extends AppCompatActivity {
-
-    private static final String STATE_URI = "selected_uri";
+    private static final String STATE_URI = "lab4_selected_uri";
 
     private ImageView imagePreview;
     private View emptyView;
-    private MaterialButton pickButton;
+    private Button pickButton;
     private Uri selectedUri;
 
     // 照片选择器返回结果：选中图片时拿到 content:// URI
@@ -35,14 +33,11 @@ public class PhotoPickerActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_lab4_photo);
 
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-
-        imagePreview = findViewById(R.id.image_preview);
-        emptyView = findViewById(R.id.empty_view);
-        pickButton = findViewById(R.id.btn_pick);
+        imagePreview = findViewById(R.id.lab4_image_preview);
+        emptyView = findViewById(R.id.lab4_empty_view);
+        pickButton = findViewById(R.id.lab4_btn_pick);
 
         if (savedInstanceState != null) {
             String saved = savedInstanceState.getString(STATE_URI);
@@ -64,7 +59,7 @@ public class PhotoPickerActivity extends AppCompatActivity {
         imagePreview.setImageURI(selectedUri);
         imagePreview.setVisibility(View.VISIBLE);
         emptyView.setVisibility(View.GONE);
-        pickButton.setText(R.string.reselect_image);
+        pickButton.setText(R.string.lab4_reselect_image);
     }
 
     @Override

@@ -65,6 +65,14 @@
             android:name=".RecyclerActivity"
             android:exported="true"
             android:label="RecyclerView"/>
+        <activity
+            android:name=".PhotoPickerActivity"
+            android:exported="true"
+            android:label="Lab4-PhotoPicker"/>
+        <activity
+            android:name=".ToolboxActivity"
+            android:exported="true"
+            android:label="Lab4-IntentToolbox"/>
     </application>
 
 </manifest>

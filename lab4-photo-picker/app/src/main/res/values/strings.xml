@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">图片选择实验</string>
-    <string name="photo_title">图片选择</string>
-    <string name="photo_hint">从系统照片选择器中选择一张图片，返回后在此预览</string>
-    <string name="no_image">暂无图片</string>
-    <string name="pick_image">选择图片</string>
-    <string name="reselect_image">重新选择</string>
-</resources>

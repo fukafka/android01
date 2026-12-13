@@ -1,3 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">firstGame</string>
+
+    <string name="lab4_photo_title">图片选择</string>
+    <string name="lab4_photo_hint">从系统照片选择器中选择一张图片，返回后在此预览</string>
+    <string name="lab4_no_image">暂无图片</string>
+    <string name="lab4_pick_image">选择图片</string>
+    <string name="lab4_reselect_image">重新选择</string>
+
+    <string name="lab4_toolbox_title">Intent 工具箱</string>
+    <string name="lab4_toolbox_hint">点击按钮调用系统中对应的应用；设备没有对应应用时会弹出提示</string>
+    <string name="lab4_open_web">打开网页</string>
+    <string name="lab4_open_dial">打开拨号界面</string>
+    <string name="lab4_send_sms">编辑短信</string>
+    <string name="lab4_open_map">打开地图</string>
+    <string name="lab4_send_email">编辑邮件</string>
+    <string name="lab4_share_text">分享文本</string>
+    <string name="lab4_open_settings">打开系统设置</string>
+    <string name="lab4_no_app">没有找到可以处理该操作的应用</string>
 </resources>

@@ -1,9 +1,9 @@
-# Android 课程实验 · 界面布局与组件（实验 1–3）
+# Android 课程实验 · 界面布局与组件（实验 1–4）
 
-同一个 Android 工程里完成三次实验的全部界面，用 Run 配置切换启动任意一个界面。
+同一个 Android 工程里完成四次实验的全部界面，用 Run 配置切换启动任意一个界面。
 
 - 包名：`com.norajet.firstgame`
-- 10 个 Activity，全部在 `AndroidManifest.xml` 中注册
+- 12 个 Activity，全部在 `AndroidManifest.xml` 中注册
 
 ## 一、开发环境
 
@@ -45,6 +45,13 @@
 | 4 | ActionMode 上下文菜单（多选删除） | `startActionMode` + `ActionMode.Callback` | `ActionModeActivity` | `activity_action_mode.xml`、`item_action_mode.xml`、`menu/context_menu.xml` |
 | 5 | RecyclerView 动物列表（点击新增一条） | `RecyclerView` + `Adapter` + `ViewHolder` | `RecyclerActivity` | `activity_recycler.xml`、`item_animal_rv.xml` |
 
+### 实验4 · Android Intent
+
+| # | 题目 | 关键 API | Activity | 布局文件 |
+| --- | --- | --- | --- | --- |
+| 1 | Photo Picker 图片选择与预览 | `ActivityResultContracts.PickVisualMedia` + `ActivityResultLauncher` | `PhotoPickerActivity` | `activity_lab4_photo.xml` |
+| 2 | 隐式 Intent 工具箱（网页/拨号/短信/地图/邮件/分享/设置） | `ACTION_VIEW`、`ACTION_DIAL`、`ACTION_SENDTO`、`ACTION_SEND` | `ToolboxActivity` | `activity_lab4_toolbox.xml` |
+
 ## 三、怎么运行
 
 **方式一：不改代码，用 Run 配置切界面（推荐）**
@@ -82,6 +89,8 @@ app/src/main/
 │   ├── MenuTestActivity.kt             # 实验3-3
 │   ├── ActionModeActivity.kt           # 实验3-4
 │   ├── RecyclerActivity.kt             # 实验3-5
+│   ├── PhotoPickerActivity.java        # 实验4-1
+│   ├── ToolboxActivity.java            # 实验4-2
 │   └── ui/theme/                       # Compose 主题
 └── res/
     ├── layout/                         # 各界面布局 + 列表项布局
@@ -179,7 +188,24 @@ app/src/main/
 - 点击监听在 `onBindViewHolder` 里**捕获数据对象**而不是 position，插入新行后才不会点错
 - 新增一条用 `notifyItemInserted(size - 1)`（局部刷新 + 动画），不能乱传下标
 
-## 七、踩坑记录
+## 七、实验4 实现要点
+
+### 1. Photo Picker 图片选择
+
+- 用 `ActivityResultContracts.PickVisualMedia` 启动系统照片选择器，不需要申请存储权限
+- Android 11+ 使用原生照片选择器，低版本自动回退到系统文件选择器
+- 结果通过 `ActivityResultLauncher` 回调拿到 `content://` URI，交给 `ImageView.setImageURI` 预览
+- 旋转屏幕时把 URI 存入 `onSaveInstanceState`，回来仍能显示
+
+### 2. 隐式 Intent 工具箱
+
+- 网页：`ACTION_VIEW` + `https://`；拨号：`ACTION_DIAL` + `tel:`
+- 短信：`ACTION_SENDTO` + `smsto:`，`sms_body` 预填内容
+- 地图：`ACTION_VIEW` + `geo:0,0?q=地址`；邮件：`ACTION_SENDTO` + `mailto:`
+- 分享：`ACTION_SEND` + `text/plain`，外层用 `createChooser` 打开系统分享面板
+- 所有跳转统一走 `open()`，捕获 `ActivityNotFoundException` 并 Toast 提示，避免设备缺少应用时崩溃
+
+## 八、踩坑记录
 
 1. **`The activity 'Xxx' is not declared in AndroidManifest.xml`** —— 新 Activity 没注册
 2. **`The activity must be exported or contain an intent-filter`** —— Specified Activity 启动需 `exported="true"`
